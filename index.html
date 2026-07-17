@@ -285,6 +285,22 @@
         });
       }
     </script>
+
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#ff00ff">
+    <link rel="apple-touch-icon" href="./icon-192.png">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js?v=9934203291784249274355')
+            .then(reg => {
+              console.log('SW Registered');
+              reg.update();
+            })
+            .catch(err => console.log('SW Failed', err));
+        });
+      }
+    </script>
 </head>
 <body>
 
